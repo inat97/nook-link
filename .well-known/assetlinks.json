@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.nguyenanhtuan.nook",
+      "sha256_cert_fingerprints": [
+        "8B:51:43:9D:76:79:E8:0A:40:1D:F0:3B:4C:79:CE:91:43:97:E2:A4:98:A3:47:7C:64:36:9F:56:E9:AE:B3:A4"
+      ]
+    }
+  }
+]

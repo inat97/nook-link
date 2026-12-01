@@ -1,0 +1,25 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "LFY8UN5QXS.com.nguyenanhtuan.nook"
+        ],
+        "components": [
+          {
+            "/": "/i",
+            "?": {
+              "c": "?*"
+            }
+          },
+          {
+            "/": "/i.html",
+            "?": {
+              "c": "?*"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

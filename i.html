@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bạn được mời vào Nook</title>
+<meta name="description" content="Ảnh bạn thân, ngay trên màn hình chính của bạn.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nook">
+<meta property="og:title" content="Bạn được mời vào Nook">
+<meta property="og:description" content="Ảnh bạn thân, ngay trên màn hình chính của bạn.">
+<meta property="og:url" content="https://nook.mozi.io.vn/i">
+<meta property="og:image" content="https://nook.mozi.io.vn/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a1524">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<script>
+// The code is whatever the link says: letters and digits only, six of them,
+// or it is no code.
+var code = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+if (code.length !== 6) code = '';
+// Safari's own bar, with the code along for the app it opens.
+document.write('<meta name="apple-itunes-app" content="app-id=6826890826' + (code ? ', app-argument=nook://invite/' + code : '') + '">');
+</script>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; min-height: 100%; }
+body { background: radial-gradient(120% 70% at 50% 0%, #123a63 0%, #0a1524 45%, #070A0F 100%) #070A0F; color: #fff;
+  font: 17px/1.5 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 440px; min-height: 100vh; min-height: 100svh; margin: 0 auto; padding: 40px 24px 28px; display: flex; flex-direction: column; text-align: center; }
+.icon { width: 84px; height: 84px; border-radius: 20px; display: block; margin: 16px auto 20px; }
+h1 { font-size: 28px; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 10px; }
+p { margin: 0; color: #B4BCC8; }
+.code { margin: 28px 0 24px; padding: 16px; border: 1px solid rgba(255,255,255,.12); border-radius: 20px; background: rgba(255,255,255,.05); }
+.code small { display: block; color: #B4BCC8; font-size: 14px; }
+.code button { all: unset; cursor: pointer; display: block; width: 100%; font-size: 36px; line-height: 1.3; font-weight: 800; letter-spacing: .18em; text-indent: .18em; font-variant-numeric: tabular-nums; }
+.code button:focus-visible { outline: 2px solid #4BA6F2; outline-offset: 4px; border-radius: 8px; }
+.go { display: block; padding: 16px; border-radius: 18px; font-weight: 700; text-decoration: none; }
+.go.main { background: #1688E8; color: #fff; }
+.go.more { margin-top: 10px; color: #fff; background: rgba(255,255,255,.09); }
+ol { margin: 26px 0 0; padding: 0; list-style: none; counter-reset: step; text-align: left; color: #B4BCC8; font-size: 15px; }
+ol li { counter-increment: step; display: flex; gap: 12px; margin-top: 10px; }
+ol li::before { content: counter(step); flex: none; width: 24px; height: 24px; border-radius: 8px; background: rgba(255,255,255,.1); color: #fff; font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+.hint { margin-top: 18px; font-size: 14px; }
+footer { margin-top: auto; padding-top: 32px; font-size: 13px; color: #7F8A99; }
+footer a { color: inherit; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="/icon.png" width="84" height="84" alt="">
+  <h1 data-t="title">Bạn được mời vào Nook</h1>
+  <p data-t="lead">Ảnh của bạn thân hiện ngay trên màn hình chính. Vào bằng lời mời này là thành bạn bè ngay, và có 7 ngày Nook Plus.</p>
+  <div class="code" id="box"><small id="note" data-t="yours">Mã mời của bạn. Chạm để sao chép.</small><button id="code" type="button">······</button></div>
+  <a class="go main" id="get" href="https://apps.apple.com/vn/app/nook/id6826890826" data-t="get">Tải Nook trên App Store</a>
+  <a class="go more" id="open" href="https://apps.apple.com/vn/app/nook/id6826890826" data-t="open">Đã có Nook? Mở app</a>
+  <p class="hint" id="android" data-t="android" hidden>Nook hiện có trên iPhone.</p>
+  <p class="hint" id="inapp" data-t="inapp" hidden>Không mở được? Bấm ⋯ rồi chọn mở bằng Safari.</p>
+  <ol id="steps">
+    <li data-t="s1">Tải Nook. Mã mời được sao chép sẵn cho bạn.</li>
+    <li data-t="s2">Cài xong, bấm lại link mời này: Nook mở ra và nhớ mã.</li>
+    <li data-t="s3">Tạo tài khoản, rồi bấm Bắt đầu.</li>
+  </ol>
+  <footer>© 2026 Nook · <a href="https://inat97.github.io/nook-legal/chinh-sach-rieng-tu.html" id="privacy" data-t="privacy">Quyền riêng tư</a> · <a href="https://inat97.github.io/nook-legal/ho-tro.html" data-t="help">Hỗ trợ</a></footer>
+</main>
+<script>
+(function () {
+  var en = {
+    title: 'You were invited to Nook',
+    lead: 'Your close friends\u2019 photos, right on your Home Screen. Join with this invite to be friends right away, with 7 days of Nook Plus.',
+    yours: 'Your invite code. Tap to copy.',
+    get: 'Get Nook on the App Store',
+    open: 'Have Nook? Open the app',
+    android: 'Nook is on iPhone for now.',
+    inapp: 'Not opening? Tap \u22ef and open it in Safari.',
+    s1: 'Get Nook. The invite code is copied for you.',
+    s2: 'Once it is installed, tap this invite link again: Nook opens and keeps the code.',
+    s3: 'Create an account, then tap Get started.',
+    privacy: 'Privacy',
+    help: 'Support',
+    copied: 'Copied.',
+    missing: 'This link has no invite code. Ask whoever sent it.'
+  };
+  var vi = { copied: 'Đã sao chép.', missing: 'Link này thiếu mã mời. Hỏi lại người đã gửi cho bạn nhé.' };
+  var english = !/^vi/i.test(navigator.language || 'vi');
+  var words = english ? en : vi;
+  var $ = function (id) { return document.getElementById(id); };
+  if (english) {
+    document.documentElement.lang = 'en';
+    document.title = en.title;
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = en[el.dataset.t]; });
+    $('privacy').href = 'https://inat97.github.io/nook-legal/privacy-policy.html';
+  }
+  var ua = navigator.userAgent;
+  var android = /Android/i.test(ua);
+  // Zalo, Messenger, Instagram and the like show links in a browser of their
+  // own, some of which will not open another app.
+  $('inapp').hidden = android || !/FBAN|FBAV|Instagram|Zalo|Line\/|TikTok|musical_ly/i.test(ua);
+  if (android) {
+    $('android').hidden = false;
+    ['get', 'steps'].forEach(function (id) { $(id).hidden = true; });
+    $('open').className = 'go main';
+  }
+  if (!code) {
+    $('note').textContent = words.missing;
+    $('code').hidden = $('open').hidden = $('steps').hidden = true;
+    return;
+  }
+  $('code').textContent = code;
+  $('open').href = 'nook://invite/' + code;
+  function copy() {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(code).then(function () { $('note').textContent = words.copied; }, function () {});
+  }
+  $('code').addEventListener('click', copy);
+  // As the steps say: ready to paste, for whoever does not come back here.
+  $('get').addEventListener('click', copy);
+})();
+</script>
+</body>
+</html>

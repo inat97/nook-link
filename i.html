@@ -33,8 +33,15 @@ html, body { margin: 0; min-height: 100%; }
 body { background: radial-gradient(120% 70% at 50% 0%, #123a63 0%, #0a1524 45%, #070A0F 100%) #070A0F; color: #fff;
   font: 17px/1.5 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
 main { max-width: 440px; min-height: 100vh; min-height: 100svh; margin: 0 auto; padding: 40px 24px 28px; display: flex; flex-direction: column; text-align: center; }
-.icon { width: 84px; height: 84px; border-radius: 20px; display: block; margin: 16px auto 20px; }
-h1 { font-size: 28px; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 10px; }
+.hero { position: relative; width: 96px; height: 96px; margin: 12px auto 20px; }
+.icon { position: absolute; inset: 6px; width: 84px; height: 84px; border-radius: 20px; display: block; transition: all .3s ease; }
+.face { position: absolute; inset: 0; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; display: grid; place-items: center;
+  font-size: 36px; font-weight: 800; color: #10243a; background: linear-gradient(135deg, #8EC5F7, #4BA6F2); opacity: 0; transition: opacity .3s ease; }
+/* Someone's: their face, and Nook beside it as a badge. */
+.from .face { opacity: 1; }
+.from .icon { inset: auto -8px -6px auto; width: 38px; height: 38px; border-radius: 11px; box-shadow: 0 0 0 3px #0c1a2b; }
+@media (prefers-reduced-motion: reduce) { .icon, .face { transition: none; } }
+h1 { font-size: 28px; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 10px; overflow-wrap: anywhere; text-wrap: balance; }
 p { margin: 0; color: #B4BCC8; }
 .code { margin: 28px 0 24px; padding: 16px; border: 1px solid rgba(255,255,255,.12); border-radius: 20px; background: rgba(255,255,255,.05); }
 .code small { display: block; color: #B4BCC8; font-size: 14px; }
@@ -54,9 +61,9 @@ footer a { color: inherit; }
 </head>
 <body>
 <main>
-  <img class="icon" src="/icon.png" width="84" height="84" alt="">
-  <h1 data-t="title">Bạn được mời vào Nook</h1>
-  <p data-t="lead">Ảnh của bạn thân hiện ngay trên màn hình chính. Vào bằng lời mời này là thành bạn bè ngay, và có 7 ngày Nook Plus.</p>
+  <div class="hero" id="hero"><img class="icon" src="/icon.png" width="84" height="84" alt=""></div>
+  <h1 id="title" data-t="title">Bạn được mời vào Nook</h1>
+  <p id="lead" data-t="lead">Ảnh của bạn thân hiện ngay trên màn hình chính. Vào bằng lời mời này là thành bạn bè ngay, và có 7 ngày Nook Plus.</p>
   <div class="code" id="box"><small id="note" data-t="yours">Mã mời của bạn. Chạm để sao chép.</small><button id="code" type="button">······</button></div>
   <a class="go main" id="get" href="https://apps.apple.com/vn/app/nook/id6826890826" data-t="get">Tải Nook trên App Store</a>
   <a class="go more" id="open" href="https://apps.apple.com/vn/app/nook/id6826890826" data-t="open">Đã có Nook? Mở app</a>
@@ -85,9 +92,18 @@ footer a { color: inherit; }
     privacy: 'Privacy',
     help: 'Support',
     copied: 'Copied.',
-    missing: 'This link has no invite code. Ask whoever sent it.'
+    missing: 'This link has no invite code. Ask whoever sent it.',
+    wrong: 'This invite code is not right. Ask whoever sent it.',
+    from: function (name) { return name + ' invited you to Nook'; },
+    fromLead: function (name) { return 'See ' + name + '’s photos right on your Home Screen. Join with this invite to be friends right away, with 7 days of Nook Plus.'; }
   };
-  var vi = { copied: 'Đã sao chép.', missing: 'Link này thiếu mã mời. Hỏi lại người đã gửi cho bạn nhé.' };
+  var vi = {
+    copied: 'Đã sao chép.',
+    missing: 'Link này thiếu mã mời. Hỏi lại người đã gửi cho bạn nhé.',
+    wrong: 'Mã mời này không đúng. Hỏi lại người đã gửi cho bạn nhé.',
+    from: function (name) { return name + ' mời bạn vào Nook'; },
+    fromLead: function (name) { return 'Ảnh của ' + name + ' hiện ngay trên màn hình chính của bạn. Vào bằng lời mời này là thành bạn bè ngay, và có 7 ngày Nook Plus.'; }
+  };
   var english = !/^vi/i.test(navigator.language || 'vi');
   var words = english ? en : vi;
   var $ = function (id) { return document.getElementById(id); };
@@ -121,6 +137,39 @@ footer a { color: inherit; }
   $('code').addEventListener('click', copy);
   // As the steps say: ready to paste, for whoever does not come back here.
   $('get').addEventListener('click', copy);
+
+  // Who it is from. The page stands without it: offline, or with the server
+  // down, it stays "You were invited to Nook".
+  function show(face) {
+    face.className = 'face';
+    $('hero').prepend(face);
+    // A frame later, so it fades in rather than appears.
+    requestAnimationFrame(function () { requestAnimationFrame(function () { $('hero').classList.add('from'); }); });
+  }
+  function initial(name) {
+    var face = document.createElement('span');
+    var letter = name.match(/[\p{L}\p{N}]/u);
+    face.textContent = letter ? letter[0].toUpperCase() : 'N';
+    face.setAttribute('aria-hidden', 'true');
+    show(face);
+  }
+  fetch('https://fldvxoqegvqhuvxjetzw.supabase.co/functions/v1/api/invite/from?c=' + code + '&forceFunctionRegion=ap-northeast-1').then(function (answer) {
+    if (answer.status === 404) { $('note').textContent = words.wrong; return null; }
+    return answer.ok ? answer.json() : null;
+  }).then(function (who) {
+    var name = who && typeof who.name === 'string' ? who.name.trim() : '';
+    if (!name) return;
+    // As text, always: a name is whatever its owner typed.
+    $('title').textContent = document.title = words.from(name);
+    $('lead').textContent = words.fromLead(name);
+    if (!/^https:\/\//.test(who.avatarUrl || '')) { initial(name); return; }
+    var picture = new Image();
+    picture.alt = '';
+    picture.referrerPolicy = 'no-referrer';
+    picture.onload = function () { show(picture); };
+    picture.onerror = function () { initial(name); };
+    picture.src = who.avatarUrl;
+  }).catch(function () {});
 })();
 </script>
 </body>

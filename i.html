@@ -23,8 +23,12 @@
 // or it is no code.
 var code = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 if (code.length !== 6) code = '';
+// A link into a group: ten letters more, and only beside a code.
+var group = (new URLSearchParams(location.search).get('g') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+if (group.length !== 10 || !code) group = '';
+var appLink = 'nook://invite/' + code + (group ? '?g=' + group : '');
 // Safari's own bar, with the code along for the app it opens.
-document.write('<meta name="apple-itunes-app" content="app-id=6826890826' + (code ? ', app-argument=nook://invite/' + code : '') + '">');
+document.write('<meta name="apple-itunes-app" content="app-id=6826890826' + (code ? ', app-argument=' + appLink : '') + '">');
 </script>
 <style>
 :root { color-scheme: dark; }
@@ -95,14 +99,18 @@ footer a { color: inherit; }
     missing: 'This link has no invite code. Ask whoever sent it.',
     wrong: 'This invite code is not right. Ask whoever sent it.',
     from: function (name) { return name + ' invited you to Nook'; },
-    fromLead: function (name) { return 'See ' + name + '’s photos right on your Home Screen. Join with this invite to be friends right away, with 7 days of Nook Plus.'; }
+    fromLead: function (name) { return 'See ' + name + '’s photos right on your Home Screen. Join with this invite to be friends right away, with 7 days of Nook Plus.'; },
+    fromGroup: function (name, group) { return name + ' invited you to “' + group + '”'; },
+    groupLead: function (name, count) { return 'A group of ' + count + ' on Nook. Join with this link to be in it right away and friends with ' + name + ', with 7 days of Nook Plus.'; }
   };
   var vi = {
     copied: 'Đã sao chép.',
     missing: 'Link này thiếu mã mời. Hỏi lại người đã gửi cho bạn nhé.',
     wrong: 'Mã mời này không đúng. Hỏi lại người đã gửi cho bạn nhé.',
     from: function (name) { return name + ' mời bạn vào Nook'; },
-    fromLead: function (name) { return 'Ảnh của ' + name + ' hiện ngay trên màn hình chính của bạn. Vào bằng lời mời này là thành bạn bè ngay, và có 7 ngày Nook Plus.'; }
+    fromLead: function (name) { return 'Ảnh của ' + name + ' hiện ngay trên màn hình chính của bạn. Vào bằng lời mời này là thành bạn bè ngay, và có 7 ngày Nook Plus.'; },
+    fromGroup: function (name, group) { return name + ' mời bạn vào nhóm “' + group + '”'; },
+    groupLead: function (name, count) { return 'Nhóm ' + count + ' người trên Nook. Vào bằng link này là vào nhóm ngay, thành bạn bè với ' + name + ', và có 7 ngày Nook Plus.'; }
   };
   var english = !/^vi/i.test(navigator.language || 'vi');
   var words = english ? en : vi;
@@ -129,10 +137,13 @@ footer a { color: inherit; }
     return;
   }
   $('code').textContent = code;
-  $('open').href = 'nook://invite/' + code;
+  $('open').href = appLink;
+  // A group link is copied whole: pasted on the app's welcome, the group
+  // comes along with the code.
+  var copied = group ? location.origin + '/i?c=' + code + '&g=' + group : code;
   function copy() {
     if (!navigator.clipboard) return;
-    navigator.clipboard.writeText(code).then(function () { $('note').textContent = words.copied; }, function () {});
+    navigator.clipboard.writeText(copied).then(function () { $('note').textContent = words.copied; }, function () {});
   }
   $('code').addEventListener('click', copy);
   // As the steps say: ready to paste, for whoever does not come back here.
@@ -153,15 +164,21 @@ footer a { color: inherit; }
     face.setAttribute('aria-hidden', 'true');
     show(face);
   }
-  fetch('https://fldvxoqegvqhuvxjetzw.supabase.co/functions/v1/api/invite/from?c=' + code + '&forceFunctionRegion=ap-northeast-1').then(function (answer) {
+  fetch('https://fldvxoqegvqhuvxjetzw.supabase.co/functions/v1/api/invite/from?c=' + code + (group ? '&g=' + group : '') + '&forceFunctionRegion=ap-northeast-1').then(function (answer) {
     if (answer.status === 404) { $('note').textContent = words.wrong; return null; }
     return answer.ok ? answer.json() : null;
   }).then(function (who) {
     var name = who && typeof who.name === 'string' ? who.name.trim() : '';
     if (!name) return;
     // As text, always: a name is whatever its owner typed.
-    $('title').textContent = document.title = words.from(name);
-    $('lead').textContent = words.fromLead(name);
+    var into = who.group && typeof who.group.name === 'string' ? who.group.name.trim() : '';
+    if (into) {
+      $('title').textContent = document.title = words.fromGroup(name, into);
+      $('lead').textContent = words.groupLead(name, Number(who.group.memberCount) || 0);
+    } else {
+      $('title').textContent = document.title = words.from(name);
+      $('lead').textContent = words.fromLead(name);
+    }
     if (!/^https:\/\//.test(who.avatarUrl || '')) { initial(name); return; }
     var picture = new Image();
     picture.alt = '';

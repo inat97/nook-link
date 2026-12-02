@@ -104,6 +104,16 @@ h3 { font-size: 19px; line-height: 1.35; font-weight: 700; letter-spacing: -.01e
 .meta svg { width: 16px; height: 16px; color: var(--accent-hi); }
 .android-note { display: none; margin-top: 14px; color: var(--text-2); font-size: 15px; }
 .android .android-note { display: block; }
+/* On a phone the widget is the point: the copy gives way so that the first
+   screen reaches the two widgets, not only the top of the phone. */
+@media (max-width: 599px) {
+  .hero { padding-top: 16px; }
+  .hero .wrap { gap: 28px; }
+  .eyebrow, .lead .more, .hero .meta li:nth-child(3) { display: none; }
+  .lead { margin-top: 14px; }
+  .hero .cta { margin-top: 24px; }
+  .hero .meta { margin-top: 14px; }
+}
 @media (min-width: 600px) {
   .cta .btn-primary { flex: 0 0 auto; }
   .cta .btn-quiet { display: inline-flex; }
@@ -380,7 +390,7 @@ footer { border-top: 1px solid var(--line); background: #05070B; padding: 56px 0
     <div class="hero-copy">
       <p class="eyebrow"><i></i>Widget ảnh cho bạn thân</p>
       <h1>Ảnh bạn thân,<br> <span class="grad">ngay trên <span class="nb">màn hình chính.</span></span></h1>
-      <p class="lead">Chụp một tấm, ảnh hiện ngay trên widget của bạn bè. Không bảng tin công khai, không người lạ — chỉ những người bạn chọn.</p>
+      <p class="lead">Chụp một tấm, ảnh hiện ngay trên widget của bạn bè.<span class="more"> Không bảng tin công khai, không người lạ — chỉ những người bạn chọn.</span></p>
       <div class="cta" id="hero-cta">
         <a class="btn btn-primary btn-lg" href="https://apps.apple.com/vn/app/nook/id6826890826"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Tải Nook trên App Store</a>
         <a class="btn btn-quiet btn-lg" href="#cach-dung">Xem cách dùng</a>
@@ -722,7 +732,7 @@ footer { border-top: 1px solid var(--line); background: #05070B; padding: 56px 0
     timers.forEach(clearTimeout); timers = [];
     if (go) later(cycle, 900); else notif.classList.remove('show');
   }
-  new IntersectionObserver(function (e) { visible = e[0].isIntersecting; run(); }, { threshold: .25 }).observe(demo);
+  new IntersectionObserver(function (e) { visible = e[0].isIntersecting; run(); }, { threshold: .15 }).observe(demo);
   d.addEventListener('visibilitychange', run);
 })();
 </script>

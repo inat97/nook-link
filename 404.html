@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Không tìm thấy trang — Nook</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F8FB">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/icon.png">
+<style>
+@font-face { font-family: "Be Vietnam Pro"; font-weight: 800; font-display: swap; src: url("/assets/display.ttf") format("truetype"); }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { display: grid; place-items: center; min-height: 100vh; min-height: 100svh; padding: 32px 20px; background: radial-gradient(60% 45% at 50% 0%, rgba(22,136,232,.14), transparent 70%), #F6F8FB; color: #0E1B2C; font: 400 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; text-align: center; }
+main { max-width: 420px; }
+img { display: block; width: 72px; height: 72px; margin: 0 auto 28px; border-radius: 17px; box-shadow: 0 16px 32px -14px rgba(22,136,232,.6); }
+h1 { margin: 0; font: 800 clamp(28px, 7vw, 36px)/1.18 "Be Vietnam Pro", -apple-system, sans-serif; letter-spacing: -.03em; text-wrap: balance; }
+p { margin: 14px 0 0; color: #4A5A70; }
+.go { display: grid; gap: 10px; margin-top: 30px; }
+a { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border-radius: 16px; font-weight: 600; text-decoration: none; transition: transform .15s ease, background-color .2s; }
+a:active { transform: scale(.97); }
+.home { background: #1688E8; color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 12px 28px -12px rgba(22,136,232,.75); }
+.home:hover { background: #2793EE; }
+.store { background: #fff; color: #0E1B2C; box-shadow: inset 0 0 0 1px rgba(16,34,56,.16); }
+.store:hover { background: #F1F5FA; }
+:focus-visible { outline: 2px solid #1688E8; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/icon.png" width="72" height="72" alt="Nook">
+  <h1 data-t="title">Trang này không có ở đây.</h1>
+  <p data-t="lead">Có thể đường dẫn bị gõ sai, hoặc trang đã đổi chỗ.</p>
+  <div class="go">
+    <a class="home" id="home" href="/" data-t="home">Về trang chủ Nook</a>
+    <a class="store" href="https://apps.apple.com/vn/app/nook/id6826890826" data-t="store">Tải Nook trên App Store</a>
+  </div>
+</main>
+<script>
+// One page answers every missing address, so it picks its language itself:
+// English under /en/ or for a browser not in Vietnamese.
+if (/^\/en(\/|$)/.test(location.pathname) || !/^vi/i.test(navigator.language || 'vi')) {
+  var en = {
+    title: 'This page isn’t here.',
+    lead: 'The address may be mistyped, or the page has moved.',
+    home: 'Go to the Nook home page',
+    store: 'Get Nook on the App Store'
+  };
+  document.documentElement.lang = 'en';
+  document.title = 'Page not found — Nook';
+  document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = en[el.dataset.t]; });
+  document.getElementById('home').href = '/en/';
+}
+</script>
+</body>
+</html>

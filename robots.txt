@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nook.mozi.io.vn/sitemap.xml

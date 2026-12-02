@@ -2,9 +2,109 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Nook</title>
-<meta http-equiv="refresh" content="0; url=https://inat97.github.io/nook-legal/">
-<link rel="canonical" href="https://inat97.github.io/nook-legal/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nook — Ảnh bạn thân, ngay trên màn hình chính</title>
+<meta name="description" content="Chụp một tấm, ảnh hiện ngay trên widget của bạn bè. Chỉ những người bạn chọn mới thấy.">
+<link rel="canonical" href="https://nook.mozi.io.vn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nook">
+<meta property="og:title" content="Nook — Ảnh bạn thân, ngay trên màn hình chính">
+<meta property="og:description" content="Chụp một tấm, ảnh hiện ngay trên widget của bạn bè. Chỉ những người bạn chọn mới thấy.">
+<meta property="og:url" content="https://nook.mozi.io.vn/">
+<meta property="og:image" content="https://nook.mozi.io.vn/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a1524">
+<meta name="apple-itunes-app" content="app-id=6826890826">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; min-height: 100%; }
+body { background: radial-gradient(120% 70% at 50% 0%, #123a63 0%, #0a1524 45%, #070A0F 100%) #070A0F; color: #fff;
+  font: 17px/1.5 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 440px; min-height: 100vh; min-height: 100svh; margin: 0 auto; padding: 40px 24px 28px; display: flex; flex-direction: column; text-align: center; }
+.hero { position: relative; width: 96px; height: 96px; margin: 12px auto 20px; }
+.icon { position: absolute; inset: 6px; width: 84px; height: 84px; border-radius: 20px; display: block; transition: all .3s ease; }
+.face { position: absolute; inset: 0; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; display: grid; place-items: center;
+  font-size: 36px; font-weight: 800; color: #10243a; background: linear-gradient(135deg, #8EC5F7, #4BA6F2); opacity: 0; transition: opacity .3s ease; }
+/* Someone's: their face, and Nook beside it as a badge. */
+.from .face { opacity: 1; }
+.from .icon { inset: auto -8px -6px auto; width: 38px; height: 38px; border-radius: 11px; box-shadow: 0 0 0 3px #0c1a2b; }
+@media (prefers-reduced-motion: reduce) { .icon, .face { transition: none; } }
+h1 { font-size: 28px; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 10px; overflow-wrap: anywhere; text-wrap: balance; }
+p { margin: 0; color: #B4BCC8; }
+.code { margin: 28px 0 24px; padding: 16px; border: 1px solid rgba(255,255,255,.12); border-radius: 20px; background: rgba(255,255,255,.05); }
+.code small { display: block; color: #B4BCC8; font-size: 14px; }
+.code button { all: unset; cursor: pointer; display: block; width: 100%; font-size: 36px; line-height: 1.3; font-weight: 800; letter-spacing: .18em; text-indent: .18em; font-variant-numeric: tabular-nums; }
+.code button:focus-visible { outline: 2px solid #4BA6F2; outline-offset: 4px; border-radius: 8px; }
+.go { display: block; padding: 16px; border-radius: 18px; font-weight: 700; text-decoration: none; }
+.go.main { background: #1688E8; color: #fff; }
+.go.more { margin-top: 10px; color: #fff; background: rgba(255,255,255,.09); }
+ol { margin: 26px 0 0; padding: 0; list-style: none; counter-reset: step; text-align: left; color: #B4BCC8; font-size: 15px; }
+ol li { counter-increment: step; display: flex; gap: 12px; margin-top: 10px; }
+ol li::before { content: counter(step); flex: none; width: 24px; height: 24px; border-radius: 8px; background: rgba(255,255,255,.1); color: #fff; font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+.hint { margin-top: 18px; font-size: 14px; }
+footer { margin-top: auto; padding-top: 32px; font-size: 13px; color: #7F8A99; }
+footer a { color: inherit; }
+[hidden] { display: none !important; }
+
+h1 { font-size: 30px; }
+.lead { margin-bottom: 28px; }
+.lead + .go + .hint { margin-top: 0; }
+.points { margin: 30px 0 0; padding: 0; list-style: none; text-align: left; font-size: 15px; }
+.points li { display: flex; gap: 14px; align-items: flex-start; margin-top: 16px; }
+.points .mark { flex: none; width: 36px; height: 36px; border-radius: 11px; background: rgba(255,255,255,.08); display: grid; place-items: center; font-size: 18px; }
+.points b { display: block; color: #fff; font-weight: 650; }
+.points .say { color: #B4BCC8; }
+</style>
 </head>
-<body><a href="https://inat97.github.io/nook-legal/">Nook</a></body>
+<body>
+<main>
+  <div class="hero"><img class="icon" src="/icon.png" width="84" height="84" alt="Nook"></div>
+  <h1 data-t="title">Ảnh bạn thân, ngay trên màn hình chính</h1>
+  <p class="lead" data-t="lead">Chụp một tấm, ảnh hiện ngay trên widget của bạn bè. Chỉ những người bạn chọn mới thấy.</p>
+  <a class="go main" id="get" href="https://apps.apple.com/vn/app/nook/id6826890826" data-t="get">Tải Nook trên App Store</a>
+  <p class="hint" id="android" data-t="android" hidden>Nook hiện có trên iPhone.</p>
+  <ul class="points">
+    <li><span class="mark" aria-hidden="true">📱</span><div><b data-t="p1t">Ngay trên màn hình chính</b><span class="say" data-t="p1">Ảnh mới của bạn bè hiện trên widget, không cần mở app.</span></div></li>
+    <li><span class="mark" aria-hidden="true">🔒</span><div><b data-t="p2t">Chỉ bạn bè của bạn</b><span class="say" data-t="p2">Gửi cho tất cả hoặc chỉ vài người. Không ai khác thấy ảnh của bạn.</span></div></li>
+    <li><span class="mark" aria-hidden="true">💬</span><div><b data-t="p3t">Thả cảm xúc, nhắn tin</b><span class="say" data-t="p3">Giữ chuỗi ngày, xem lại mọi khoảnh khắc trong lịch ảnh.</span></div></li>
+  </ul>
+  <footer>© 2026 Nook · <a href="https://inat97.github.io/nook-legal/ho-tro.html" data-t="help">Hỗ trợ</a> · <a href="https://inat97.github.io/nook-legal/chinh-sach-rieng-tu.html" id="privacy" data-t="privacy">Quyền riêng tư</a> · <a href="https://inat97.github.io/nook-legal/dieu-khoan-su-dung.html" id="terms" data-t="terms">Điều khoản</a></footer>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  if (!/^vi/i.test(navigator.language || 'vi')) {
+    var en = {
+      title: 'Close friends\u2019 photos, right on your Home Screen',
+      lead: 'Take a photo and it shows up on your friends\u2019 widgets. Only the people you choose can see it.',
+      get: 'Get Nook on the App Store',
+      android: 'Nook is on iPhone for now.',
+      p1t: 'Right on your Home Screen',
+      p1: 'Friends\u2019 new photos appear on the widget, no need to open the app.',
+      p2t: 'Only your friends',
+      p2: 'Send to everyone or just a few. Nobody else sees your photos.',
+      p3t: 'React and chat',
+      p3: 'Keep your streak and look back on every moment in the photo calendar.',
+      help: 'Support',
+      privacy: 'Privacy',
+      terms: 'Terms'
+    };
+    document.documentElement.lang = 'en';
+    document.title = 'Nook \u2014 ' + en.title;
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = en[el.dataset.t]; });
+    $('privacy').href = 'https://inat97.github.io/nook-legal/privacy-policy.html';
+    $('terms').href = 'https://inat97.github.io/nook-legal/terms-of-use.html';
+  }
+  if (/Android/i.test(navigator.userAgent)) {
+    $('get').hidden = true;
+    $('android').hidden = false;
+  }
+})();
+</script>
+</body>
 </html>

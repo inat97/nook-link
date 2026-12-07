@@ -109,6 +109,11 @@ h3 { font-size: 19px; line-height: 1.35; font-weight: 700; letter-spacing: -.01e
 .meta svg { width: 16px; height: 16px; color: var(--accent); }
 .android-note { display: none; margin-top: 14px; color: var(--text-2); font-size: 15px; }
 .android .android-note { display: block; }
+/* On an Android phone the App Store is no use: its button gives way to the
+   way into the Play test, which opens the FAQ's three steps. */
+.android-cta { display: none; }
+.android .cta .android-cta { display: inline-flex; }
+.android .cta .ios-cta { display: none; }
 /* On a phone the widget is the point: the copy gives way so that the first
    screen reaches the two widgets, not only the top of the phone. */
 @media (max-width: 599px) {
@@ -331,6 +336,9 @@ h3 { font-size: 19px; line-height: 1.35; font-weight: 700; letter-spacing: -.01e
 .faq details[open]::details-content { block-size: auto; }
 .faq .after { margin-top: 32px; color: var(--text-2); text-align: center; font-size: 16px; }
 .faq .after a { color: var(--ink); }
+.faq details > div a { color: var(--ink); font-weight: 600; }
+.faq details > div ol { margin: 12px 0 14px; padding-left: 22px; }
+.faq details > div li { margin: 6px 0; padding-left: 4px; }
 
 /* End */
 .end { position: relative; padding: 112px 0 128px; text-align: center; isolation: isolate; overflow: hidden; color: #fff; background: radial-gradient(60% 70% at 50% 0%, rgba(255,255,255,.18), transparent 70%), linear-gradient(165deg, #2190EE 0%, #1278D6 35%, #0F6FC5 70%, #0B579F 100%); }
@@ -393,7 +401,7 @@ footer { border-top: 1px solid var(--line); background: #fff; padding: 56px 0 ca
     </nav>
     <div class="bar-end">
       <a class="lang" href="/en/" hreflang="en" lang="en" aria-label="English">EN</a>
-      <a class="btn btn-primary btn-sm" href="https://apps.apple.com/vn/app/nook/id6826890826?pt=129580260&ct=web&mt=8">Tải app</a>
+      <a class="btn btn-primary btn-sm get-app" href="https://apps.apple.com/vn/app/nook/id6826890826?pt=129580260&ct=web&mt=8">Tải app</a>
     </div>
   </div>
 </header>
@@ -406,10 +414,11 @@ footer { border-top: 1px solid var(--line); background: #fff; padding: 56px 0 ca
       <h1>Ảnh bạn thân,<br> <span class="grad">ngay trên <span class="nb">màn hình chính.</span></span></h1>
       <p class="lead">Chụp một tấm, ảnh hiện ngay trên widget của bạn bè.<span class="more"> Không bảng tin công khai, không người lạ — chỉ những người bạn chọn.</span></p>
       <div class="cta" id="hero-cta">
-        <a class="btn btn-primary btn-lg" href="https://apps.apple.com/vn/app/nook/id6826890826?pt=129580260&ct=web&mt=8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Tải Nook trên App Store</a>
+        <a class="btn btn-primary btn-lg ios-cta" href="https://apps.apple.com/vn/app/nook/id6826890826?pt=129580260&ct=web&mt=8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Tải Nook trên App Store</a>
+        <a class="btn btn-primary btn-lg android-cta" href="#android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Thử Nook trên Android</a>
         <a class="btn btn-quiet btn-lg" href="#cach-dung">Xem cách dùng</a>
       </div>
-      <p class="android-note">Nook hiện mới có trên iPhone.</p>
+      <p class="android-note">Bản Android đang chạy thử trên Google Play, ai cũng tham gia được.</p>
       <ul class="meta">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Miễn phí</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>iPhone, iOS 15 trở lên</li>
@@ -614,7 +623,7 @@ footer { border-top: 1px solid var(--line); background: #fff; padding: 56px 0 ca
     </div>
     <div class="faq reveal">
       <details><summary>Nook có miễn phí không?<i aria-hidden="true"></i></summary><div>Có. Chụp, gửi, thả cảm xúc, nhắn tin, widget và chế độ người ấy đều miễn phí, với tối đa 20 bạn bè. Nook Plus là gói trả phí cho ai muốn thêm.</div></details>
-      <details><summary>Có Nook cho Android không?<i aria-hidden="true"></i></summary><div>Hiện Nook mới có trên iPhone, từ iOS 15 trở lên.</div></details>
+      <details id="android"><summary>Có Nook cho Android không?<i aria-hidden="true"></i></summary><div>Có, đang chạy thử trên Google Play trước khi lên chính thức. Ai cũng tham gia được, ngay trên điện thoại Android:<ol><li><a href="https://groups.google.com/g/nook-android-test">Vào nhóm thử Nook</a> bằng tài khoản Google, chạm <strong>Tham gia nhóm</strong>.</li><li><a href="https://play.google.com/apps/testing/com.nguyenanhtuan.nook">Trở thành người thử</a> bằng chính tài khoản đó.</li><li><a href="https://play.google.com/store/apps/details?id=com.nguyenanhtuan.nook">Cài Nook từ Google Play</a>. Chưa thấy thì đợi vài phút rồi mở lại.</li></ol>Trên iPhone, Nook có trên App Store, từ iOS 15 trở lên.</div></details>
       <details><summary>Thêm widget Nook thế nào?<i aria-hidden="true"></i></summary><div>Chạm và giữ một chỗ trống trên màn hình chính, chạm <strong>Sửa</strong> (hoặc dấu +), tìm Nook, chọn cỡ rồi chạm <strong>Thêm tiện ích</strong>. Thả tim ngay trên widget cần iOS 17 trở lên.</div></details>
       <details><summary>Ảnh của tôi ai xem được?<i aria-hidden="true"></i></summary><div>Chỉ những người bạn đã thêm, hoặc chỉ những người bạn chọn cho tấm ảnh đó. Nook không có bảng tin công khai.</div></details>
       <details><summary>Ai biết tôi đã xem ảnh của họ?<i aria-hidden="true"></i></summary><div>Chỉ người đăng tấm ảnh đó. Dừng ở ảnh khoảng một giây thì lượt xem được tính, lướt nhanh qua thì không. Bạn bè khác của họ không thấy.</div></details>
@@ -631,9 +640,10 @@ footer { border-top: 1px solid var(--line); background: #fff; padding: 56px 0 ca
     <h2>Người thân nhất, gần hơn một chút.</h2>
     <p>Tải Nook, thêm vài người bạn, và để tấm ảnh tiếp theo tự tìm tới họ.</p>
     <div class="cta" id="end-cta">
-      <a class="btn btn-primary btn-lg" href="https://apps.apple.com/vn/app/nook/id6826890826?pt=129580260&ct=web&mt=8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Tải Nook trên App Store</a>
+      <a class="btn btn-primary btn-lg ios-cta" href="https://apps.apple.com/vn/app/nook/id6826890826?pt=129580260&ct=web&mt=8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Tải Nook trên App Store</a>
+      <a class="btn btn-primary btn-lg android-cta" href="#android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Thử Nook trên Android</a>
     </div>
-    <p class="android-note">Nook hiện mới có trên iPhone.</p>
+    <p class="android-note">Bản Android đang chạy thử trên Google Play, ai cũng tham gia được.</p>
   </div>
 </section>
 </main>
@@ -678,7 +688,18 @@ footer { border-top: 1px solid var(--line); background: #fff; padding: 56px 0 ca
 <script>
 (function () {
   var d = document, root = d.documentElement;
-  if (/Android/i.test(navigator.userAgent)) root.classList.add('android');
+  var android = /Android/i.test(navigator.userAgent);
+  if (android) root.classList.add('android');
+  // "Thử Nook trên Android" lands on the FAQ's answer, opened.
+  // On Android the header's "Tải app" goes there too, not to the App Store.
+  if (android) d.querySelectorAll('a.get-app').forEach(function (a) { a.setAttribute('href', '#android'); });
+  var droid = d.getElementById('android');
+  function openDroid() { if (location.hash === '#android') droid.open = true; }
+  openDroid();
+  addEventListener('hashchange', openDroid);
+  d.querySelectorAll('a[href="#android"]').forEach(function (a) {
+    a.addEventListener('click', function () { droid.open = true; });
+  });
   var io = 'IntersectionObserver' in window;
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 

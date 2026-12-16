@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bạn được mời vào Nook</title>
-<meta name="description" content="Ảnh bạn thân, ngay trên màn hình chính của bạn.">
+<meta name="description" content="Quà Giáng sinh: vào Nook bằng lời mời này và đăng ảnh đầu tiên đến hết 31/12, cả hai được thêm 1 tháng Nook Plus.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nook">
 <meta property="og:title" content="Bạn được mời vào Nook">
-<meta property="og:description" content="Ảnh bạn thân, ngay trên màn hình chính của bạn.">
+<meta property="og:description" content="Quà Giáng sinh: vào Nook bằng lời mời này và đăng ảnh đầu tiên đến hết 31/12, cả hai được thêm 1 tháng Nook Plus.">
 <meta property="og:url" content="https://nook.mozi.io.vn/i">
-<meta property="og:image" content="https://nook.mozi.io.vn/og.png">
+<meta property="og:image" content="https://nook.mozi.io.vn/og-giang-sinh.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -58,6 +58,9 @@ ol { margin: 26px 0 0; padding: 0; list-style: none; counter-reset: step; text-a
 ol li { counter-increment: step; display: flex; gap: 12px; margin-top: 10px; }
 ol li::before { content: counter(step); flex: none; width: 24px; height: 24px; border-radius: 8px; background: rgba(255,255,255,.1); color: #fff; font-weight: 700; font-size: 13px; display: grid; place-items: center; }
 .hint { margin-top: 18px; font-size: 14px; }
+/* Plus's gold, as in the app. */
+.gift { margin-top: 18px; padding: 12px 16px; border-radius: 16px; background: rgba(255,200,87,.10); box-shadow: inset 0 0 0 1px rgba(255,200,87,.32);
+  color: #FFE1A0; font-size: 15px; line-height: 1.45; text-wrap: pretty; }
 footer { margin-top: auto; padding-top: 32px; font-size: 13px; color: #7F8A99; }
 footer a { color: inherit; }
 [hidden] { display: none !important; }
@@ -68,6 +71,7 @@ footer a { color: inherit; }
   <div class="hero" id="hero"><img class="icon" src="/icon.png" width="84" height="84" alt=""></div>
   <h1 id="title" data-t="title">Bạn được mời vào Nook</h1>
   <p id="lead" data-t="lead">Ảnh của bạn thân hiện ngay trên màn hình chính. Vào bằng lời mời này là thành bạn bè ngay, và có 7 ngày Nook Plus.</p>
+  <p class="gift" id="gift" hidden></p>
   <div class="code" id="box"><small id="note" data-t="yours">Mã mời của bạn. Chạm để sao chép.</small><button id="code" type="button">······</button></div>
   <a class="go main" id="get" href="https://apps.apple.com/vn/app/nook/id6826890826?pt=129580260&ct=invite&mt=8" data-t="get">Tải Nook trên App Store</a>
   <a class="go more" id="open" href="https://apps.apple.com/vn/app/nook/id6826890826?pt=129580260&ct=invite&mt=8" data-t="open">Đã có Nook? Mở app</a>
@@ -101,7 +105,8 @@ footer a { color: inherit; }
     from: function (name) { return name + ' invited you to Nook'; },
     fromLead: function (name) { return 'See ' + name + '’s photos right on your Home Screen. Join with this invite to be friends right away, with 7 days of Nook Plus.'; },
     fromGroup: function (name, group) { return name + ' invited you to “' + group + '”'; },
-    groupLead: function (name, count) { return 'A group of ' + count + ' on Nook. Join with this link to be in it right away and friends with ' + name + ', with 7 days of Nook Plus.'; }
+    groupLead: function (name, count) { return 'A group of ' + count + ' on Nook. Join with this link to be in it right away and friends with ' + name + ', with 7 days of Nook Plus.'; },
+    gift: function (name) { return '\ud83c\udf84 A Christmas gift: join Nook with this invite and post your first photo by December 31, and ' + (name ? 'you and ' + name : 'you and whoever invited you') + ' each get another month of Nook Plus.'; }
   };
   var vi = {
     copied: 'Đã sao chép.',
@@ -110,7 +115,8 @@ footer a { color: inherit; }
     from: function (name) { return name + ' mời bạn vào Nook'; },
     fromLead: function (name) { return 'Ảnh của ' + name + ' hiện ngay trên màn hình chính của bạn. Vào bằng lời mời này là thành bạn bè ngay, và có 7 ngày Nook Plus.'; },
     fromGroup: function (name, group) { return name + ' mời bạn vào nhóm “' + group + '”'; },
-    groupLead: function (name, count) { return 'Nhóm ' + count + ' người trên Nook. Vào bằng link này là vào nhóm ngay, thành bạn bè với ' + name + ', và có 7 ngày Nook Plus.'; }
+    groupLead: function (name, count) { return 'Nhóm ' + count + ' người trên Nook. Vào bằng link này là vào nhóm ngay, thành bạn bè với ' + name + ', và có 7 ngày Nook Plus.'; },
+    gift: function (name) { return '\ud83c\udf84 Quà Giáng sinh: vào Nook bằng lời mời này và đăng ảnh đầu tiên đến hết 31/12, ' + (name ? 'bạn và ' + name : 'bạn và người mời bạn') + ' đều được thêm 1 tháng Nook Plus.'; }
   };
   var english = !/^vi/i.test(navigator.language || 'vi');
   var words = english ? en : vi;
@@ -138,6 +144,14 @@ footer a { color: inherit; }
   }
   $('code').textContent = code;
   $('open').href = appLink;
+  // A gift for joining, while it runs; not where the app cannot be had yet.
+  var giftEnds = Date.parse('2027-01-01T00:00:00+07:00');
+  function gift(name) {
+    if (android || !(Date.now() < giftEnds)) return;
+    $('gift').textContent = words.gift(name);
+    $('gift').hidden = false;
+  }
+  gift('');
   // A group link is copied whole: pasted on the app's welcome, the group
   // comes along with the code.
   var copied = group ? location.origin + '/i?c=' + code + '&g=' + group : code;
@@ -165,7 +179,7 @@ footer a { color: inherit; }
     show(face);
   }
   fetch('https://fldvxoqegvqhuvxjetzw.supabase.co/functions/v1/api/invite/from?c=' + code + (group ? '&g=' + group : '') + '&forceFunctionRegion=ap-northeast-1').then(function (answer) {
-    if (answer.status === 404) { $('note').textContent = words.wrong; return null; }
+    if (answer.status === 404) { $('note').textContent = words.wrong; $('gift').hidden = true; return null; }
     return answer.ok ? answer.json() : null;
   }).then(function (who) {
     var name = who && typeof who.name === 'string' ? who.name.trim() : '';
@@ -179,6 +193,7 @@ footer a { color: inherit; }
       $('title').textContent = document.title = words.from(name);
       $('lead').textContent = words.fromLead(name);
     }
+    gift(name);
     if (!/^https:\/\//.test(who.avatarUrl || '')) { initial(name); return; }
     var picture = new Image();
     picture.alt = '';

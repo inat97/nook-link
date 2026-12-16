@@ -106,7 +106,7 @@ footer a { color: inherit; }
     fromLead: function (name) { return 'See ' + name + '’s photos right on your Home Screen. Join with this invite to be friends right away, with 7 days of Nook Plus.'; },
     fromGroup: function (name, group) { return name + ' invited you to “' + group + '”'; },
     groupLead: function (name, count) { return 'A group of ' + count + ' on Nook. Join with this link to be in it right away and friends with ' + name + ', with 7 days of Nook Plus.'; },
-    gift: function (name) { return '\ud83c\udf84 A Christmas gift: join Nook with this invite and post your first photo by December 31, and ' + (name ? 'you and ' + name : 'you and whoever invited you') + ' each get another month of Nook Plus.'; }
+    someone: 'whoever invited you'
   };
   var vi = {
     copied: 'Đã sao chép.',
@@ -116,7 +116,7 @@ footer a { color: inherit; }
     fromLead: function (name) { return 'Ảnh của ' + name + ' hiện ngay trên màn hình chính của bạn. Vào bằng lời mời này là thành bạn bè ngay, và có 7 ngày Nook Plus.'; },
     fromGroup: function (name, group) { return name + ' mời bạn vào nhóm “' + group + '”'; },
     groupLead: function (name, count) { return 'Nhóm ' + count + ' người trên Nook. Vào bằng link này là vào nhóm ngay, thành bạn bè với ' + name + ', và có 7 ngày Nook Plus.'; },
-    gift: function (name) { return '\ud83c\udf84 Quà Giáng sinh: vào Nook bằng lời mời này và đăng ảnh đầu tiên đến hết 31/12, ' + (name ? 'bạn và ' + name : 'bạn và người mời bạn') + ' đều được thêm 1 tháng Nook Plus.'; }
+    someone: 'người mời bạn'
   };
   var english = !/^vi/i.test(navigator.language || 'vi');
   var words = english ? en : vi;
@@ -144,14 +144,16 @@ footer a { color: inherit; }
   }
   $('code').textContent = code;
   $('open').href = appLink;
-  // A gift for joining, while it runs; not where the app cannot be had yet.
-  var giftEnds = Date.parse('2027-01-01T00:00:00+07:00');
-  function gift(name) {
-    if (android || !(Date.now() < giftEnds)) return;
-    $('gift').textContent = words.gift(name);
+  // A campaign's gift for joining, as the server words it (`campaign`, its
+  // `{name}` the inviter's), while it runs; not where the app cannot be had
+  // yet.
+  function gift(campaign, name) {
+    if (android || !campaign || !campaign.line || !(Date.now() < Date.parse(campaign.endsAt))) return;
+    var line = english && typeof campaign.line.en === 'string' && campaign.line.en ? campaign.line.en : campaign.line.vi;
+    if (typeof line !== 'string' || !line) return;
+    $('gift').textContent = line.split('{name}').join(name || words.someone);
     $('gift').hidden = false;
   }
-  gift('');
   // A group link is copied whole: pasted on the app's welcome, the group
   // comes along with the code.
   var copied = group ? location.origin + '/i?c=' + code + '&g=' + group : code;
@@ -183,6 +185,7 @@ footer a { color: inherit; }
     return answer.ok ? answer.json() : null;
   }).then(function (who) {
     var name = who && typeof who.name === 'string' ? who.name.trim() : '';
+    if (who) gift(who.campaign, name);
     if (!name) return;
     // As text, always: a name is whatever its owner typed.
     var into = who.group && typeof who.group.name === 'string' ? who.group.name.trim() : '';
@@ -193,7 +196,6 @@ footer a { color: inherit; }
       $('title').textContent = document.title = words.from(name);
       $('lead').textContent = words.fromLead(name);
     }
-    gift(name);
     if (!/^https:\/\//.test(who.avatarUrl || '')) { initial(name); return; }
     var picture = new Image();
     picture.alt = '';

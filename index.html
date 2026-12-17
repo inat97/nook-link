@@ -282,6 +282,17 @@ h3 { font-size: 19px; line-height: 1.35; font-weight: 700; letter-spacing: -.01e
 .card:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px var(--line), 0 2px 4px rgba(16,34,56,.05), 0 24px 44px -20px rgba(16,34,56,.28); }
 .card img { width: 52px; height: 52px; margin-bottom: 18px; }
 .card p { margin-top: 8px; color: var(--text-2); font-size: 16px; }
+/* On a phone the nine cards are one row to swipe, not a column two screens
+   long: each a little narrower than the screen, so the next one shows. The
+   row runs to the screen's edges and stops on a card's start. */
+@media (max-width: 639.98px) {
+  .cards { grid-auto-flow: column; grid-auto-columns: min(80%, 300px); gap: 12px; margin: 0 calc(var(--pad) * -1) -10px; padding: 6px var(--pad) 36px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none; }
+  .cards::-webkit-scrollbar { display: none; }
+  .card { scroll-snap-align: start; }
+  .card:hover { transform: none; }
+  /* Off to the side they would wait for a swipe to fade in. */
+  .js .cards .reveal { opacity: 1; transform: none; transition: none; }
+}
 
 /* Privacy */
 .privacy { position: relative; background: var(--tint); }
@@ -534,7 +545,7 @@ footer { border-top: 1px solid var(--line); background: #fff; padding: 56px 0 ca
         <p>Vuốt lên từ camera là thấy ảnh của bạn bè, từng tấm một. Chạm để thả cảm xúc, giữ để thả cả tràng.</p>
         <ul class="ticks"><li>Dưới ảnh của bạn: ai đã thả cảm xúc, bao nhiêu người đã xem</li><li>Trả lời ngay dưới ảnh, tin nhắn gửi kèm tấm ảnh đó</li><li>Lọc bảng tin theo một góc bạn bè</li></ul>
       </div>
-      <div class="f-shot reveal d1"><div class="device"><img src="/assets/feed.webp" width="600" height="1305" alt="Bảng tin Nook: ảnh của một người bạn và hàng cảm xúc bên dưới" loading="lazy" decoding="async"></div></div>
+      <div class="f-shot reveal d1"><div class="device"><img src="/assets/feed.webp" width="600" height="1305" alt="Bảng tin Nook: ảnh của một người bạn có bình chọn, bên dưới là ô nhắn tin và cảm xúc" loading="lazy" decoding="async"></div></div>
     </div>
     <div class="feature flip">
       <div class="f-copy reveal">
@@ -543,7 +554,7 @@ footer { border-top: 1px solid var(--line); background: #fff; padding: 56px 0 ca
         <p>Không bảng tin công khai, không người lạ, không lượt theo dõi. Ảnh của bạn chỉ đến với những người bạn đã thêm.</p>
         <ul class="ticks"><li>Gom bạn thành góc, gửi cả nhóm chỉ một chạm</li><li>Tìm bạn qua danh bạ, số điện thoại được mã hoá ngay trên máy</li><li>Link mời mở thẳng Nook: bạn bè bấm là kết bạn ngay</li></ul>
       </div>
-      <div class="f-shot reveal d1"><div class="device"><img src="/assets/friends.webp" width="600" height="1305" alt="Màn Bạn bè của Nook: lời mời kết bạn, góc của bạn và link mời" loading="lazy" decoding="async"></div></div>
+      <div class="f-shot reveal d1"><div class="device"><img src="/assets/send.webp" width="600" height="1305" alt="Gửi ảnh trên Nook: cho tất cả bạn bè, hoặc chọn từng người" loading="lazy" decoding="async"></div></div>
     </div>
     <div class="feature pinkish">
       <div class="f-copy reveal">
@@ -566,7 +577,7 @@ footer { border-top: 1px solid var(--line); background: #fff; padding: 56px 0 ca
       <p class="kicker">Còn nữa</p>
       <h2>Và những điều nhỏ mà vui.</h2>
     </div>
-    <div class="cards">
+    <div class="cards" role="group" aria-label="Và những điều nhỏ mà vui.">
       <article class="card reveal"><img src="/assets/s-letter.webp" width="128" height="128" alt="" loading="lazy"><h3>Nhắn tin</h3><p>Trò chuyện riêng hay lập nhóm tới 20 người. Trả lời, thả cảm xúc, gửi sticker, tìm lại tin cũ bằng vài chữ.</p></article>
       <article class="card reveal d1"><img src="/assets/s-hands.webp" width="128" height="128" alt="" loading="lazy"><h3>Chụp cùng lúc</h3><p>Rủ bạn bè cùng chụp trong 2 phút, rồi xem ảnh của cả hội ghép thành một dải như photobooth.</p></article>
       <article class="card reveal d2"><img src="/assets/s-cool.webp" width="128" height="128" alt="" loading="lazy"><h3>Ghi chú 24 giờ</h3><p>Một dòng ngắn kèm emoji ở đầu Tin nhắn cho bạn bè, tự hết sau một ngày. Bạn bè trả lời bằng sticker hay vài chữ.</p></article>
@@ -613,7 +624,7 @@ footer { border-top: 1px solid var(--line); background: #fff; padding: 56px 0 ca
         </div>
         <p class="note">Gói tháng hoặc gói năm, tự gia hạn. Huỷ bất cứ lúc nào trong Cài đặt của Apple ID.</p>
       </div>
-      <div class="plus-shot"><div class="device"><img src="/assets/plus.webp" width="600" height="1305" alt="Màn Nook Plus với danh sách quyền lợi" loading="lazy" decoding="async"></div></div>
+      <div class="plus-shot"><div class="device"><img src="/assets/plus.webp" width="600" height="1305" alt="Màn Nook Plus: quyền lợi, giao diện camera và biểu tượng app" loading="lazy" decoding="async"></div></div>
     </div>
   </div>
 </section>
@@ -722,6 +733,15 @@ footer { border-top: 1px solid var(--line); background: #fff; padding: 56px 0 ca
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); shown.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -8% 0px' });
   d.querySelectorAll('.reveal').forEach(function (el) { shown.observe(el); });
+
+  // A row of cards that scrolls sideways can be scrolled from the keyboard.
+  var cards = d.querySelector('.cards');
+  function scrolls() {
+    if (cards.scrollWidth > cards.clientWidth + 1) cards.tabIndex = 0;
+    else cards.removeAttribute('tabindex');
+  }
+  scrolls();
+  addEventListener('resize', scrolls);
 
   // The sticky button: once the hero's has gone by, until the last one shows.
   var sticky = d.getElementById('sticky'), past = false, atEnd = false;

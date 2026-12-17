@@ -180,7 +180,7 @@ footer a { color: inherit; }
     face.setAttribute('aria-hidden', 'true');
     show(face);
   }
-  fetch('https://fldvxoqegvqhuvxjetzw.supabase.co/functions/v1/api/invite/from?c=' + code + (group ? '&g=' + group : '') + '&forceFunctionRegion=ap-northeast-1').then(function (answer) {
+  fetch('https://nook-api.mozi.io.vn/api/invite/from?c=' + code + (group ? '&g=' + group : '') + '&forceFunctionRegion=ap-northeast-1').then(function (answer) {
     if (answer.status === 404) { $('note').textContent = words.wrong; $('gift').hidden = true; return null; }
     return answer.ok ? answer.json() : null;
   }).then(function (who) {

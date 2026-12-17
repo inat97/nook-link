@@ -333,6 +333,17 @@ h3 { font-size: 19px; line-height: 1.35; font-weight: 700; letter-spacing: -.01e
 /* FAQ */
 .faq { max-width: 780px; margin: 0 auto; }
 .faq details { border-bottom: 1px solid var(--line); }
+/* A campaign while it runs (build.py's CAMPAIGN): a strip over the page whose
+   tap opens its question, both shown only by the script below the strip, so
+   never past its end nor on Android, where Nook is not public. The gift is
+   Plus, so it is Plus's gold. */
+.promo, .faq .promo-q { display: none; }
+.gift-on .promo { display: flex; }
+.gift-on .faq .promo-q { display: block; }
+.promo { justify-content: center; align-items: center; gap: 8px; padding: 10px var(--pad); background: linear-gradient(90deg, #FFF4D6, #FFE6A6 50%, #FFF4D6); color: #3B2A00; font-size: 14.5px; line-height: 1.4; text-align: center; text-decoration: none; }
+.promo strong { font-weight: 700; }
+.promo svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s var(--ease); }
+.promo:hover svg { transform: translateX(3px); }
 .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; cursor: pointer; list-style: none; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary i { position: relative; flex: none; width: 30px; height: 30px; border-radius: 10px; background: rgba(16,34,56,.06); transition: background-color .2s, transform .3s var(--ease); }
@@ -399,6 +410,8 @@ footer { border-top: 1px solid var(--line); background: #fff; padding: 56px 0 ca
 </head>
 <body>
 <a class="skip" href="#main">Tới nội dung chính</a>
+<a class="promo" id="promo" href="#qua-giang-sinh"><span>🎄 <strong>Quà Giáng sinh</strong> đến 31/12: mời một người bạn, cả hai được 1 tháng Plus</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+<script>if (!/Android/i.test(navigator.userAgent) && Date.now() < 1798736400000) document.documentElement.classList.add('gift-on');</script>
 <div class="sentinel" id="sentinel"></div>
 <header class="bar">
   <div class="wrap">
@@ -636,6 +649,7 @@ footer { border-top: 1px solid var(--line); background: #fff; padding: 56px 0 ca
       <h2>Câu hỏi thường gặp</h2>
     </div>
     <div class="faq reveal">
+      <details class="promo-q" id="qua-giang-sinh"><summary>Quà Giáng sinh là gì?<i aria-hidden="true"></i></summary><div>Ai vào Nook lần đầu từ 15 đến hết 31/12 bằng link hoặc mã mời của một người bạn, và đăng ảnh đầu tiên đến hết 31/12, thì cả người đó và người mời đều được 1 tháng Nook Plus. Plus được tặng tự động, thường trong vòng một ngày sau khi đăng ảnh, kèm một thông báo. Link mời của bạn nằm trong hồ sơ (chạm ảnh đại diện trên màn camera) và ở trang Bạn bè.</div></details>
       <details><summary>Nook có miễn phí không?<i aria-hidden="true"></i></summary><div>Có. Chụp, gửi, thả cảm xúc, nhắn tin, widget và chế độ người ấy đều miễn phí, với tối đa 20 bạn bè. Nook Plus là gói trả phí cho ai muốn thêm.</div></details>
       <details id="android"><summary>Có Nook cho Android không?<i aria-hidden="true"></i></summary><div>Có, đang chạy thử trên Google Play trước khi lên chính thức. Ai cũng tham gia được, ngay trên điện thoại Android:<ol><li><a href="https://groups.google.com/g/nook-android-test">Vào nhóm thử Nook</a> bằng tài khoản Google, chạm <strong>Tham gia nhóm</strong>.</li><li><a href="https://play.google.com/apps/testing/com.nguyenanhtuan.nook">Trở thành người thử</a> bằng chính tài khoản đó.</li><li><a href="https://play.google.com/store/apps/details?id=com.nguyenanhtuan.nook">Cài Nook từ Google Play</a>. Chưa thấy thì đợi vài phút rồi mở lại.</li></ol>Trên iPhone, Nook có trên App Store, từ iOS 15 trở lên.</div></details>
       <details><summary>Thêm widget Nook thế nào?<i aria-hidden="true"></i></summary><div>Chạm và giữ một chỗ trống trên màn hình chính, chạm <strong>Sửa</strong> (hoặc dấu +), tìm Nook, chọn cỡ rồi chạm <strong>Thêm tiện ích</strong>. Thả tim ngay trên widget cần iOS 17 trở lên.</div></details>
@@ -714,6 +728,12 @@ footer { border-top: 1px solid var(--line); background: #fff; padding: 56px 0 ca
   d.querySelectorAll('a[href="#android"]').forEach(function (a) {
     a.addEventListener('click', function () { droid.open = true; });
   });
+  // The campaign's strip lands on its question, opened, as Android's does.
+  var giftQ = d.getElementById('qua-giang-sinh'), promo = d.getElementById('promo');
+  function openGift() { if (giftQ && location.hash === '#qua-giang-sinh') giftQ.open = true; }
+  openGift();
+  addEventListener('hashchange', openGift);
+  if (promo && giftQ) promo.addEventListener('click', function () { giftQ.open = true; });
   var io = 'IntersectionObserver' in window;
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 

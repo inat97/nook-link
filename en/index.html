@@ -109,6 +109,9 @@ h3 { font-size: 19px; line-height: 1.35; font-weight: 700; letter-spacing: -.01e
 .meta svg { width: 16px; height: 16px; color: var(--accent); }
 .android-note { display: none; margin-top: 14px; color: var(--text-2); font-size: 15px; }
 .android .android-note { display: block; }
+/* Words for one kind of phone: Android visitors read their own. */
+.on-android, .android .on-ios { display: none; }
+.android .on-android { display: inline; }
 /* On an Android phone the App Store is no use: its button gives way to the
    way into the Play test, which opens the FAQ's three steps. */
 .android-cta { display: none; }
@@ -314,6 +317,9 @@ h3 { font-size: 19px; line-height: 1.35; font-weight: 700; letter-spacing: -.01e
 .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: linear-gradient(135deg, #FFE9A8, #E8A020); color: #2a1d00; font-size: 13px; font-weight: 800; vertical-align: middle; }
 .plus h2 { font-size: clamp(30px, 3.6vw, 44px); }
 .plus .sub { margin-top: 14px; color: var(--text-2); font-size: 18px; }
+.plus .price { margin-top: 22px; color: var(--text-2); font-size: 17px; line-height: 1.5; }
+.plus .price strong { color: #fff; font-size: 24px; font-weight: 700; letter-spacing: -.01em; }
+.plus .price small { display: block; margin-top: 2px; color: var(--text-3); font-size: 14px; }
 .perks { display: grid; gap: 12px 24px; margin: 28px 0 0; padding: 0; list-style: none; }
 @media (min-width: 560px) { .perks { grid-template-columns: 1fr 1fr; } }
 .perks li { display: flex; gap: 12px; font-size: 15.5px; line-height: 1.45; }
@@ -445,7 +451,7 @@ footer { border-top: 1px solid var(--line); background: #fff; padding: 56px 0 ca
       <p class="android-note">Nook for Android is in testing on Google Play, and anyone can join.</p>
       <ul class="meta">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Free</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>iPhone, iOS 15 or later</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="on-ios">iPhone, iOS 15 or later</span><span class="on-android">Android 7 or later</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>English &amp; Tiếng Việt</li>
       </ul>
     </div>
@@ -630,12 +636,13 @@ footer { border-top: 1px solid var(--line); background: #fff; padding: 56px 0 ca
         <p class="kicker">Nook Plus <span class="badge">Plus</span></p>
         <h2>More, for the people closest to you.</h2>
         <p class="sub">What matters is free. Plus opens more for whoever wants it.</p>
+        <p class="price"><strong>39,000 VND</strong> a month, or <strong>299,000 VND</strong> a year<small>That is in Vietnam; elsewhere the store shows the price where you are.</small></p>
         <ul class="perks"><li><span>Unlimited friends <small>(free: 20)</small></span></li><li><span>10-second videos <small>(free: 5)</small></span></li><li><span>Post from your photo library</span></li><li><span>Camera themes</span></li><li><span>More filters and fonts</span></li><li><span>See everyone who viewed your photo</span></li><li><span>More dates for the two of you</span></li><li><span>Custom app icons</span></li><li><span>Restore a streak, 3 times a month</span></li><li><span>A Plus badge by your name</span></li><li><span>Collages of 3 and 4 photos</span></li><li><span>30 seconds of voice on a photo <small>(free: 10)</small></span></li><li><span>Up to 10 countdowns <small>(free: 1)</small></span></li><li><span>Hold a chat to preview it</span></li></ul>
         <div class="offers">
           <div class="offer"><img src="/assets/s-gift.webp" width="128" height="128" alt="" loading="lazy"><div><h3>Gift Plus</h3><p>Give a friend or your person a month or a year of Plus, with a note.</p></div></div>
           <div class="offer"><img src="/assets/s-party.webp" width="128" height="128" alt="" loading="lazy"><div><h3>Invite 3 friends, get a month of Plus</h3><p>Friends who join with your link are your friends right away, with 7 days of Plus.</p></div></div>
         </div>
-        <p class="note">Monthly or yearly, renews automatically. Cancel any time in your Apple ID settings.</p>
+        <p class="note">Renews automatically. Cancel any time in <span class="on-ios">your Apple ID settings</span><span class="on-android">Google Play</span>.</p>
       </div>
       <div class="plus-shot"><div class="device"><img src="/assets/plus.webp" width="600" height="1305" alt="The Nook Plus screen: perks, camera themes and app icons" loading="lazy" decoding="async"></div></div>
     </div>
@@ -650,7 +657,7 @@ footer { border-top: 1px solid var(--line); background: #fff; padding: 56px 0 ca
     </div>
     <div class="faq reveal">
       <details class="promo-q" id="qua-giang-sinh"><summary>What is the Christmas gift?<i aria-hidden="true"></i></summary><div>Anyone who joins Nook for the first time between December 15 and 31 with a friend’s invite link or code, and posts their first photo by December 31, gets a month of Nook Plus, and so does the friend who invited them. Plus is added by itself, usually within a day of the photo, with a notification. Your own invite link is in your profile (tap your picture on the camera) and on the Friends page.</div></details>
-      <details><summary>Is Nook free?<i aria-hidden="true"></i></summary><div>Yes. Taking and sending photos, reactions, chat, the widget and your person are all free, with up to 20 friends. Nook Plus is a paid plan for those who want more.</div></details>
+      <details><summary>Is Nook free?<i aria-hidden="true"></i></summary><div>Yes. Taking and sending photos, reactions, chat, the widget and your person are all free, with up to 20 friends. Nook Plus is a paid plan for those who want more: 39,000 VND a month or 299,000 VND a year in Vietnam.</div></details>
       <details id="android"><summary>Is there Nook for Android?<i aria-hidden="true"></i></summary><div>Yes, in testing on Google Play before it goes public. Anyone can join, right from an Android phone:<ol><li><a href="https://groups.google.com/g/nook-android-test">Join the Nook testers group</a> with your Google account: tap <strong>Join group</strong>.</li><li><a href="https://play.google.com/apps/testing/com.nguyenanhtuan.nook">Become a tester</a> with the same account.</li><li><a href="https://play.google.com/store/apps/details?id=com.nguyenanhtuan.nook">Install Nook from Google Play</a>. Not there yet? Wait a few minutes and open it again.</li></ol>On iPhone, Nook is on the App Store, for iOS 15 or later.</div></details>
       <details><summary>How do I add the Nook widget?<i aria-hidden="true"></i></summary><div>Touch and hold an empty spot on your Home Screen, tap <strong>Edit</strong> (or +), find Nook, pick a size and tap <strong>Add Widget</strong>. Reacting from the widget needs iOS 17 or later.</div></details>
       <details><summary>Who can see my photos?<i aria-hidden="true"></i></summary><div>Only friends you added, or only the people you chose for that photo. Nook has no public feed.</div></details>

@@ -109,6 +109,9 @@ h3 { font-size: 19px; line-height: 1.35; font-weight: 700; letter-spacing: -.01e
 .meta svg { width: 16px; height: 16px; color: var(--accent); }
 .android-note { display: none; margin-top: 14px; color: var(--text-2); font-size: 15px; }
 .android .android-note { display: block; }
+/* Words for one kind of phone: Android visitors read their own. */
+.on-android, .android .on-ios { display: none; }
+.android .on-android { display: inline; }
 /* On an Android phone the App Store is no use: its button gives way to the
    way into the Play test, which opens the FAQ's three steps. */
 .android-cta { display: none; }
@@ -314,6 +317,9 @@ h3 { font-size: 19px; line-height: 1.35; font-weight: 700; letter-spacing: -.01e
 .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: linear-gradient(135deg, #FFE9A8, #E8A020); color: #2a1d00; font-size: 13px; font-weight: 800; vertical-align: middle; }
 .plus h2 { font-size: clamp(30px, 3.6vw, 44px); }
 .plus .sub { margin-top: 14px; color: var(--text-2); font-size: 18px; }
+.plus .price { margin-top: 22px; color: var(--text-2); font-size: 17px; line-height: 1.5; }
+.plus .price strong { color: #fff; font-size: 24px; font-weight: 700; letter-spacing: -.01em; }
+.plus .price small { display: block; margin-top: 2px; color: var(--text-3); font-size: 14px; }
 .perks { display: grid; gap: 12px 24px; margin: 28px 0 0; padding: 0; list-style: none; }
 @media (min-width: 560px) { .perks { grid-template-columns: 1fr 1fr; } }
 .perks li { display: flex; gap: 12px; font-size: 15.5px; line-height: 1.45; }
@@ -445,7 +451,7 @@ footer { border-top: 1px solid var(--line); background: #fff; padding: 56px 0 ca
       <p class="android-note">Bản Android đang chạy thử trên Google Play, ai cũng tham gia được.</p>
       <ul class="meta">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Miễn phí</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>iPhone, iOS 15 trở lên</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="on-ios">iPhone, iOS 15 trở lên</span><span class="on-android">Android 7 trở lên</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Tiếng Việt &amp; English</li>
       </ul>
     </div>
@@ -630,12 +636,13 @@ footer { border-top: 1px solid var(--line); background: #fff; padding: 56px 0 ca
         <p class="kicker">Nook Plus <span class="badge">Plus</span></p>
         <h2>Nhiều hơn, cho những người thân nhất.</h2>
         <p class="sub">Những gì quan trọng đều miễn phí. Plus mở thêm cho ai muốn nhiều hơn.</p>
+        <p class="price"><strong>39.000đ</strong> một tháng, hoặc <strong>299.000đ</strong> một năm<small>Gói năm chỉ khoảng 25.000đ mỗi tháng.</small></p>
         <ul class="perks"><li><span>Bạn bè không giới hạn <small>(miễn phí: 20)</small></span></li><li><span>Video 10 giây <small>(miễn phí: 5)</small></span></li><li><span>Đăng ảnh từ thư viện</span></li><li><span>Giao diện camera riêng</span></li><li><span>Thêm bộ lọc và font chữ</span></li><li><span>Xem đủ tên ai đã xem ảnh</span></li><li><span>Thêm ngày kỷ niệm của hai bạn</span></li><li><span>Biểu tượng app riêng</span></li><li><span>Khôi phục chuỗi ngày, 3 lần mỗi tháng</span></li><li><span>Huy hiệu Plus cạnh tên</span></li><li><span>Ảnh ghép 3 và 4 ô</span></li><li><span>Giọng nói trên ảnh 30 giây <small>(miễn phí: 10)</small></span></li><li><span>Đếm ngày tới 10 mốc <small>(miễn phí: 1)</small></span></li><li><span>Giữ một đoạn chat để xem trước</span></li></ul>
         <div class="offers">
           <div class="offer"><img src="/assets/s-gift.webp" width="128" height="128" alt="" loading="lazy"><div><h3>Lì xì Plus</h3><p>Tặng bạn bè hoặc người ấy 1 tháng hay 1 năm Plus, kèm lời chúc.</p></div></div>
           <div class="offer"><img src="/assets/s-party.webp" width="128" height="128" alt="" loading="lazy"><div><h3>Mời 3 bạn, nhận 1 tháng Plus</h3><p>Bạn bè vào Nook bằng link của bạn là kết bạn ngay, và có 7 ngày Plus.</p></div></div>
         </div>
-        <p class="note">Gói tháng hoặc gói năm, tự gia hạn. Huỷ bất cứ lúc nào trong Cài đặt của Apple ID.</p>
+        <p class="note">Tự gia hạn, huỷ bất cứ lúc nào trong <span class="on-ios">Cài đặt của Apple ID</span><span class="on-android">Google Play</span>.</p>
       </div>
       <div class="plus-shot"><div class="device"><img src="/assets/plus.webp" width="600" height="1305" alt="Màn Nook Plus: quyền lợi, giao diện camera và biểu tượng app" loading="lazy" decoding="async"></div></div>
     </div>
@@ -650,7 +657,7 @@ footer { border-top: 1px solid var(--line); background: #fff; padding: 56px 0 ca
     </div>
     <div class="faq reveal">
       <details class="promo-q" id="qua-giang-sinh"><summary>Quà Giáng sinh là gì?<i aria-hidden="true"></i></summary><div>Ai vào Nook lần đầu từ 15 đến hết 31/12 bằng link hoặc mã mời của một người bạn, và đăng ảnh đầu tiên đến hết 31/12, thì cả người đó và người mời đều được 1 tháng Nook Plus. Plus được tặng tự động, thường trong vòng một ngày sau khi đăng ảnh, kèm một thông báo. Link mời của bạn nằm trong hồ sơ (chạm ảnh đại diện trên màn camera) và ở trang Bạn bè.</div></details>
-      <details><summary>Nook có miễn phí không?<i aria-hidden="true"></i></summary><div>Có. Chụp, gửi, thả cảm xúc, nhắn tin, widget và chế độ người ấy đều miễn phí, với tối đa 20 bạn bè. Nook Plus là gói trả phí cho ai muốn thêm.</div></details>
+      <details><summary>Nook có miễn phí không?<i aria-hidden="true"></i></summary><div>Có. Chụp, gửi, thả cảm xúc, nhắn tin, widget và chế độ người ấy đều miễn phí, với tối đa 20 bạn bè. Nook Plus là gói trả phí cho ai muốn thêm: 39.000đ một tháng hoặc 299.000đ một năm.</div></details>
       <details id="android"><summary>Có Nook cho Android không?<i aria-hidden="true"></i></summary><div>Có, đang chạy thử trên Google Play trước khi lên chính thức. Ai cũng tham gia được, ngay trên điện thoại Android:<ol><li><a href="https://groups.google.com/g/nook-android-test">Vào nhóm thử Nook</a> bằng tài khoản Google, chạm <strong>Tham gia nhóm</strong>.</li><li><a href="https://play.google.com/apps/testing/com.nguyenanhtuan.nook">Trở thành người thử</a> bằng chính tài khoản đó.</li><li><a href="https://play.google.com/store/apps/details?id=com.nguyenanhtuan.nook">Cài Nook từ Google Play</a>. Chưa thấy thì đợi vài phút rồi mở lại.</li></ol>Trên iPhone, Nook có trên App Store, từ iOS 15 trở lên.</div></details>
       <details><summary>Thêm widget Nook thế nào?<i aria-hidden="true"></i></summary><div>Chạm và giữ một chỗ trống trên màn hình chính, chạm <strong>Sửa</strong> (hoặc dấu +), tìm Nook, chọn cỡ rồi chạm <strong>Thêm tiện ích</strong>. Thả tim ngay trên widget cần iOS 17 trở lên.</div></details>
       <details><summary>Ảnh của tôi ai xem được?<i aria-hidden="true"></i></summary><div>Chỉ những người bạn đã thêm, hoặc chỉ những người bạn chọn cho tấm ảnh đó. Nook không có bảng tin công khai.</div></details>
